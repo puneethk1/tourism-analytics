@@ -1,13 +1,14 @@
+import os, subprocess, sys
 import joblib, pandas as pd, plotly.express as px, streamlit as st
-from recommend import scores
 
 st.set_page_config(page_title="Tourism Experience Analytics", layout="wide")
 
 @st.cache_resource
 def load():
+    if not os.path.exists("outputs/model.joblib"):
+        os.makedirs("outputs", exist_ok=True)
+        subprocess.run([sys.executable, "pipeline.py"], check=True)
     b = joblib.load("outputs/model.joblib")
-    df = pd.read_csv("outputs/cleaned_tourism.csv")
-    return b, df, scores(df.drop_duplicates(["UserId", "AttractionId"]), b["item"])
 
 b, df, S = load()
 names = b["item"].set_index("AttractionId").Attraction
