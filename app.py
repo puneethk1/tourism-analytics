@@ -10,6 +10,9 @@ def load():
     return b, df, scores(df.drop_duplicates(["UserId", "AttractionId"]), b["item"])
 
 b, df, S = load()
+names = b["item"].set_index("AttractionId").Attraction
+st.title("Tourism Experience Analytics")
+tab1, tab2 = st.tabs(["Plan a visit", "Insights"])
 
 with tab1:
     uid = st.number_input("User ID (optional, 0 = new visitor)", 0, step=1)

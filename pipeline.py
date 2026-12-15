@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error, r2_score, accuracy_score, precision_recall_fscore_support
 from recommend import scores
 
-read = lambda n: pd.read_excel(f"data/{n}.xlsx")
+read = lambda n: pd.read_excel(f"{n}.xlsx")
 
 # 1. Clean and join
 t, u, item = read("Transaction"), read("User"), read("Item")
@@ -32,7 +32,7 @@ df = (t.merge(u, on="UserId", how="left")
 df["CityName"] = df.CityName.fillna("Unknown")
 df["VisitModeName"] = df.VisitMode.map(modes)
 assert len(df) == len(t)
-df.to_csv("outputs/cleaned_tourism.csv", index=False)
+df.to_csv("cleaned_tourism.csv", index=False)
 
 # 2. SQL and statistics
 with sqlite3.connect(":memory:") as con:
@@ -107,10 +107,10 @@ rec_name = max(rec, key=lambda k: rec[k]["MAP@5"])
 
 metrics = dict(regression=reg, classification=clf, recommendation=rec,
                chosen=[reg_name, clf_name, rec_name], train=len(tr), test=len(te), eval_users=len(last))
-json.dump(metrics, open("outputs/metrics.json", "w"), indent=1)
+json.dump(metrics, open("metrics.json", "w"), indent=1)
 print(json.dumps(metrics, indent=1))
 print(pd.Series(cbest[clf_name].predict(te[CLF])).map(modes).value_counts())
 
 stats = lambda key: df.groupby(key).Rating.agg(["count", "mean"])
 joblib.dump(dict(reg=best[reg_name], clf=cbest[clf_name], REG=REG, CLF=CLF, attr=stats("AttractionId"),
-                 global_avg=global_avg, modes=modes, rec=rec_name, item=item), "outputs/model.joblib", compress=3)
+                 global_avg=global_avg, modes=modes, rec=rec_name, item=item), "model.joblib", compress=3)
