@@ -1,0 +1,72 @@
+{
+ "regression": {
+  "Mean baseline": {
+   "MSE": 1.0185283091902728,
+   "R2": -0.002799659317943126
+  },
+  "Ridge": {
+   "MSE": 0.9377031144539166,
+   "R2": 0.07677739024915253
+  },
+  "Random Forest": {
+   "MSE": 0.9385623091072076,
+   "R2": 0.07593146373161386
+  },
+  "Gradient Boosting": {
+   "MSE": 0.9349792645613175,
+   "R2": 0.07945917701902949
+  }
+ },
+ "classification": {
+  "Majority baseline": {
+   "Accuracy": 0.4244284904590969,
+   "Precision": 0.08488569809181938,
+   "Recall": 0.2,
+   "MacroF1": 0.11918562238875256
+  },
+  "Logistic Regression": {
+   "Accuracy": 0.44757226525599847,
+   "Precision": 0.4016940992795237,
+   "Recall": 0.2379802206214659,
+   "MacroF1": 0.20631939543243294
+  },
+  "Random Forest": {
+   "Accuracy": 0.5188928773852257,
+   "Precision": 0.3976204182801467,
+   "Recall": 0.28720233213962504,
+   "MacroF1": 0.27429526863945963
+  },
+  "Gradient Boosting": {
+   "Accuracy": 0.5200264500283394,
+   "Precision": 0.4669299341751314,
+   "Recall": 0.2971673005008008,
+   "MacroF1": 0.29170634639003357
+  }
+ },
+ "recommendation": {
+  "popularity": {
+   "HitRate@5": 0.5640282329216032,
+   "MAP@5": 0.28773842534240823
+  },
+  "collaborative": {
+   "HitRate@5": 0.6861608268212755,
+   "MAP@5": 0.4016994370220989
+  },
+  "content": {
+   "HitRate@5": 0.575497857322914,
+   "MAP@5": 0.30110284850012603
+  },
+  "hybrid": {
+   "HitRate@5": 0.6526342324174439,
+   "MAP@5": 0.38929501722544324
+  }
+ },
+ "chosen": [
+  "Gradient Boosting",
+  "Gradient Boosting",
+  "collaborative"
+ ],
+ "train": 42344,
+ "test": 10586,
+ "eval_users": 7934
+}
