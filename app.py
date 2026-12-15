@@ -5,10 +5,9 @@ st.set_page_config(page_title="Tourism Experience Analytics", layout="wide")
 
 @st.cache_resource
 def load():
-    if not os.path.exists("outputs/model.joblib"):
-        os.makedirs("outputs", exist_ok=True)
-        subprocess.run([sys.executable, "pipeline.py"], check=True)
-    b = joblib.load("outputs/model.joblib")
+    b = joblib.load("model.joblib")
+    df = pd.read_csv("cleaned_tourism.csv")
+    return b, df, scores(df.drop_duplicates(["UserId", "AttractionId"]), b["item"])
 
 b, df, S = load()
 names = b["item"].set_index("AttractionId").Attraction
